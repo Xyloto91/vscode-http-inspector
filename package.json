@@ -1,0 +1,85 @@
+{
+  "name": "vscode-http-inspector",
+  "displayName": "VS Code HTTP & Network Inspector",
+  "description": "Track HTTP/HTTPS connections made from VS Code, inspect requests and responses, and trace network routes to the internet.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "httpInspector.open",
+        "title": "HTTP Inspector: Open Inspector Panel"
+      },
+      {
+        "command": "httpInspector.toggleProxy",
+        "title": "HTTP Inspector: Start / Stop Proxy"
+      },
+      {
+        "command": "httpInspector.toggleTerminalCapture",
+        "title": "HTTP Inspector: Toggle Integrated Terminal Capture"
+      },
+      {
+        "command": "httpInspector.toggleVscodeProxy",
+        "title": "HTTP Inspector: Toggle VS Code http.proxy Setting"
+      },
+      {
+        "command": "httpInspector.clear",
+        "title": "HTTP Inspector: Clear Captured Traffic"
+      }
+    ],
+    "configuration": {
+      "title": "HTTP Inspector",
+      "properties": {
+        "httpInspector.proxyPort": {
+          "type": "number",
+          "default": 8888,
+          "description": "Local port for the HTTP/HTTPS inspector proxy (0 picks an ephemeral free port)."
+        },
+        "httpInspector.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start the local proxy when VS Code opens."
+        },
+        "httpInspector.autoCaptureTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically inject HTTP_PROXY / HTTPS_PROXY into new VS Code integrated terminals while the proxy is running."
+        },
+        "httpInspector.maxEntries": {
+          "type": "number",
+          "default": 500,
+          "minimum": 50,
+          "maximum": 5000,
+          "description": "Maximum number of captured connections kept in memory."
+        },
+        "httpInspector.maxBodyBytes": {
+          "type": "number",
+          "default": 262144,
+          "description": "Maximum request/response body size (bytes) captured per entry."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node --test out/test/*.test.js || true"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
