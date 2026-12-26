@@ -4,6 +4,10 @@
   "description": "Track HTTP/HTTPS connections made from VS Code, inspect requests and responses, and trace network routes to the internet.",
   "version": "0.1.0",
   "publisher": "local-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xyloto91/vscode-http-inspector.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },

@@ -17,6 +17,31 @@ A VS Code extension that tracks HTTP/HTTPS connections made from VS Code, inspec
 - **Plain HTTP** and **Direct Client** requests show full headers, status codes, and response bodies (with automatic JSON pretty-printing).
 - **Proxied HTTPS (`CONNECT`)** tunnels capture destination host, IP, port, timing, and bytes transferred **without decrypting TLS** (no root CA certificate required).
 
+## Monitoring Your App (e.g. WinForms / .NET `HttpClient`)
+
+.NET `HttpClient` automatically respects `HTTP_PROXY` / `HTTPS_PROXY` environment variables:
+
+1. Start the proxy in the **HTTP & Network Inspector** panel (`127.0.0.1:8888`).
+2. **Option A — Run from VS Code's Integrated Terminal (automatic):** With **Terminal: ON**, open a *new* terminal in VS Code and run `dotnet run`. All `HttpClient` requests route through the inspector.
+3. **Option B — Configure in `launch.json` (for F5 debugging):**
+   ```json
+   "env": {
+     "HTTP_PROXY": "http://127.0.0.1:8888",
+     "HTTPS_PROXY": "http://127.0.0.1:8888"
+   }
+   ```
+4. **Option C — Explicit proxy in C# (`HttpClientHandler`):**
+   ```csharp
+   var handler = new HttpClientHandler
+   {
+       Proxy = new WebProxy("http://127.0.0.1:8888"),
+       UseProxy = true
+   };
+   using var client = new HttpClient(handler);
+   ```
+
+> Plain `http://` calls show full request/response headers and bodies. For `https://` calls, this version shows tunnel metadata (host, IP, port, bytes, duration) because TLS payloads are encrypted without a trusted local MITM Root CA certificate.
+
 ## Getting Started
 
 ```bash
