@@ -104,13 +104,17 @@ function applyTerminalEnv(): void {
 
   if (running && port !== null && terminalCaptureEnabled) {
     const proxyUrl = `http://127.0.0.1:${port}`;
+    const opts = { applyAtProcessCreation: true };
+    env.clear();
     env.persistent = false;
-    env.replace('HTTP_PROXY', proxyUrl);
-    env.replace('HTTPS_PROXY', proxyUrl);
-    env.replace('http_proxy', proxyUrl);
-    env.replace('https_proxy', proxyUrl);
-    env.replace('NO_PROXY', 'localhost,127.0.0.1,::1');
-    env.replace('no_proxy', 'localhost,127.0.0.1,::1');
+    env.replace('HTTP_PROXY', proxyUrl, opts);
+    env.replace('HTTPS_PROXY', proxyUrl, opts);
+    env.replace('NO_PROXY', 'localhost,127.0.0.1,::1', opts);
+    if (process.platform !== 'win32') {
+      env.replace('http_proxy', proxyUrl, opts);
+      env.replace('https_proxy', proxyUrl, opts);
+      env.replace('no_proxy', 'localhost,127.0.0.1,::1', opts);
+    }
   } else {
     env.clear();
   }

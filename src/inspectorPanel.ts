@@ -150,7 +150,7 @@ export class InspectorPanel {
               <th class="col-host">Host</th>
               <th class="col-path">Path</th>
               <th class="col-size">Size</th>
-              <th class="col-dur">Time</th>
+              <th class="col-dur">Duration</th>
             </tr>
           </thead>
           <tbody id="trafficBody"></tbody>

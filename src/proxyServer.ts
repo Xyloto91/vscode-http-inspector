@@ -370,11 +370,19 @@ export class InspectorProxyServer extends EventEmitter {
       entry.responseSize += chunk.length;
     });
 
+    const isBenignTunnelClose = (err: Error): boolean => {
+      const code = (err as NodeJS.ErrnoException).code;
+      return (
+        entry.statusCode === 200 &&
+        (code === 'ECONNRESET' || code === 'EPIPE' || code === 'ECONNABORTED')
+      );
+    };
+
     const finalize = (err?: Error) => {
       this.sockets.delete(upstreamSocket);
       if (record) {
         entry.durationMs = Date.now() - startTime;
-        if (err && entry.state !== 'complete') {
+        if (err && entry.state !== 'complete' && !isBenignTunnelClose(err)) {
           entry.state = 'error';
           entry.error = err.message;
         } else {
@@ -395,7 +403,9 @@ export class InspectorProxyServer extends EventEmitter {
 
     upstreamSocket.on('error', (err) => {
       if (!clientSocket.destroyed) {
-        clientSocket.write('HTTP/1.1 502 Bad Gateway\r\n\r\n');
+        if (entry.statusCode !== 200) {
+          clientSocket.write('HTTP/1.1 502 Bad Gateway\r\n\r\n');
+        }
         clientSocket.end();
       }
       finishOnce(err);

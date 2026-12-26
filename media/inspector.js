@@ -154,7 +154,12 @@
             : entry.statusCode !== undefined
             ? String(entry.statusCode)
             : '...';
-        const durText = entry.state === 'pending' ? '...' : `${entry.durationMs} ms`;
+        const durText =
+          entry.state === 'pending'
+            ? '...'
+            : entry.durationMs >= 1000
+            ? `${(entry.durationMs / 1000).toFixed(1)} s`
+            : `${entry.durationMs} ms`;
         const sizeTotal = (entry.responseSize || 0) + (entry.source === 'proxy-tunnel' ? entry.requestSize || 0 : 0);
 
         return `<tr class="${selected}" data-id="${escapeHtml(entry.id)}">

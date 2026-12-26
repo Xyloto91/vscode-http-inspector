@@ -244,14 +244,14 @@ body {
   text-overflow: ellipsis;
 }
 
-.col-time { width: 68px; }
-.col-method { width: 70px; }
+.col-time { width: 72px; }
+.col-method { width: 84px; }
 .col-status { width: 54px; }
 .col-proto { width: 56px; }
-.col-host { width: 150px; }
+.col-host { width: 175px; }
 .col-path { width: auto; }
-.col-size { width: 64px; }
-.col-dur { width: 62px; }
+.col-size { width: 72px; }
+.col-dur { width: 78px; }
 
 .status-ok { color: #3fb950; font-weight: 600; }
 .status-redir { color: #d29922; font-weight: 600; }
